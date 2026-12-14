@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "delphi-debugger": {
+      "command": "delphi-debugger-mcp",
+      "env": {
+        "DELPHI_PATH": "C:\\Program Files (x86)\\Embarcadero\\Studio\\20.0",
+        "DELPHI_BIN_PATH": "C:\\Program Files (x86)\\Embarcadero\\Studio\\20.0\\bin",
+        "DELPHI_PROJECT_DIR": "C:\\path\\to\\delphi-project"
+      }
+    }
+  }
+}

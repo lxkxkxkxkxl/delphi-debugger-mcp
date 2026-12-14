@@ -1,0 +1,14 @@
+# Python build artifacts and caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Local environments and caches (keep them on the E: drive, out of the repo)
+.venv/
+.tmp/
+.pip-cache/
+
+# Build log produced by the MCP server
+last_build.log

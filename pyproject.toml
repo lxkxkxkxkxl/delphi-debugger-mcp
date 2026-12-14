@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "delphi-debugger-mcp"
+version = "1.2.0"
+description = "MCP server with a built-in debugger for Delphi/Object Pascal (RAD Studio)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "github.com//unununununununun"}
+]
+keywords = ["mcp", "delphi", "pascal", "debugger", "compiler", "cursor", "ide"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Software Development :: Compilers",
+    "Topic :: Software Development :: Debuggers",
+]
+requires-python = ">=3.10"
+dependencies = [
+    # mcp 2.x removed mcp.server.fastmcp (renamed to MCPServer); this codebase
+    # targets the 1.x FastMCP API, so the major version must stay pinned.
+    "mcp>=1.0.0,<2.0.0",
+    # Disassembler used by the debugger (step-over detection, debug_disassemble).
+    "capstone>=5,<6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black>=22.0",
+    "mypy>=1.0",
+    "ruff>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/unununununununun/delphi-debugger-mcp"
+Repository = "https://github.com/unununununununun/delphi-debugger-mcp"
+Issues = "https://github.com/unununununununun/delphi-debugger-mcp/issues"
+
+[project.scripts]
+delphi-debugger-mcp = "delphi_mcp_server.main:main"
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.0",
+    "black>=22.0", 
+    "mypy>=1.0",
+    "ruff>=0.1.0",
+    "build>=0.8.0",
+    "twine>=4.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+delphi_mcp_server = ["*.json", "*.md"]
+
+[tool.pytest.ini_options]
+# The anyio pytest plugin (pulled in transitively via mcp) hangs
+# in-process FastMCP call_tool under asyncio.run - verified empirically.
+# No test here uses anyio fixtures, so the plugin is disabled.
+addopts = "-p no:anyio"
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 88
+target-version = ['py310']
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+select = ["E", "F", "W", "B", "I", "N", "UP"]
